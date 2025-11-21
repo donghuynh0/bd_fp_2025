@@ -4,16 +4,18 @@ from sklearn.model_selection import train_test_split
 import os
 from dotenv import load_dotenv
 from pyspark.sql import SparkSession
+import json
 
-# load env vars
+# Load environment variables
 load_dotenv()
 HADOOP_NAMENODE = os.getenv('HADOOP_NAMENODE')
 SPARK_MASTER_URL = os.getenv('SPARK_MASTER_URL')
 
-# initialize Spark
+# Initialize Spark - connect to remote master
 spark = SparkSession.builder \
     .appName("Prepare_Data") \
     .master(SPARK_MASTER_URL) \
+    .config("spark.submit.deployMode", "cluster") \
     .getOrCreate()
 
 # load dataset

@@ -44,6 +44,17 @@ Real-time machine learning pipeline for Iris flower classification using distrib
 
 ## Setup
 
+```bash
+# Generate SSH key if you don't have one
+ssh-keygen -t rsa -b 4096
+
+# Copy SSH key to each machine
+ssh-copy-id labsit-09@192.168.80.53  
+ssh-copy-id donghuynh0@192.168.80.55  
+ssh-copy-id donghuynh0@192.168.80.57
+ssh-copy-id labsit23@192.168.80.87
+```
+
 ### 1. Start External Services
 
 
